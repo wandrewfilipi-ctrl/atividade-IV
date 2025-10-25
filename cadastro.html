@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - ONG Esperança Viva</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function aplicarMascaraCPF(campo) {
+      campo.value = campo.value.replace(/\D/g, '')
+                               .replace(/(\d{3})(\d)/, '$1.$2')
+                               .replace(/(\d{3})(\d)/, '$1.$2')
+                               .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    }
+
+    function aplicarMascaraTelefone(campo) {
+      campo.value = campo.value.replace(/\D/g, '')
+                               .replace(/(\d{2})(\d)/, '($1) $2')
+                               .replace(/(\d{4,5})(\d{4})$/, '$1-$2');
+    }
+
+    function aplicarMascaraCEP(campo) {
+      campo.value = campo.value.replace(/\D/g, '')
+                               .replace(/(\d{5})(\d{3})$/, '$1-$2');
+    }
+  </script>
+<script defer data-domain="coral-cordelie-64.tiiny.site" src="https://analytics.tiiny.site/js/plausible.js"></script><script type="text/javascript" src="https://tiiny.host/ad-script.js"></script></head>
+<body>
+  <header>
+    <h1>Cadastro de Voluntário</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="cadastro.html">Cadastro</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <form>
+      <fieldset>
+        <legend>Informações Pessoais</legend>
+        <label>Nome Completo: <input type="text" name="nome" required></label><br>
+        <label>Email: <input type="email" name="email" required></label><br>
+        <label>CPF: <input type="text" name="cpf" maxlength="14" oninput="aplicarMascaraCPF(this)" required></label><br>
+        <label>Telefone: <input type="text" name="telefone" maxlength="15" oninput="aplicarMascaraTelefone(this)" required></label><br>
+        <label>Data de Nascimento: <input type="date" name="nascimento" required></label><br>
+        <label>Endereço: <input type="text" name="endereco" required></label><br>
+        <label>CEP: <input type="text" name="cep" maxlength="9" oninput="aplicarMascaraCEP(this)" required></label><br>
+        <label>Cidade: <input type="text" name="cidade" required></label><br>
+        <label>Estado: <input type="text" name="estado" required></label><br>
+      </fieldset>
+      <button type="submit">Enviar Cadastro</button>
+    </form>
+  
+  <section class="container my-4 text-center">
+    <img src="imagens/8056324.jpg" alt="Imagem relacionada à ONG" class="img-fluid rounded shadow">
+  </section>
+</main>
+
+  <footer>
+    <p>&copy; 2025 ONG Esperança Viva. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>
